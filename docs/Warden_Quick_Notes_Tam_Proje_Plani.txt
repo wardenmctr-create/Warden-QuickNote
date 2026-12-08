@@ -1,0 +1,813 @@
+WARDEN QUICK_NOTES
+TAM PROJE PLANI VE ÜRÜN TEKNİK ŞARTNAMESİ
+Sürüm: Plan 1.0 | 9 Aralık 2026
+
+======================================================================
+01. PROJENİN KİMLİĞİ VE AMACI
+======================================================================
+Uygulama adı: Warden Quick_Notes
+Ayırt edici özellik adı: Fast Note
+İlk hedef platform: Android
+Önerilen slogan: Uygulamayı değil, notunu aç.
+
+Amaç: Kullanıcının bir düşünceyi, görevi, hatayı veya fikri yaptığı işi
+bırakmadan kaydedebilmesini sağlamak; aynı zamanda kapsamlı bir kişisel
+not defteri, belge düzenleyicisi ve bilgi yönetim sistemi oluşturmak.
+
+Temel felsefe: Bir not almak için tüm not defterini açmak zorunlu
+olmamalıdır. Özellik sayısı yüksek olsa da günlük kullanım sade kalır.
+Örneğin kullanıcı bir uygulamayı test ederken hata bulur, hızlı ayarlar
+panelinden Fast Note'u açar, hatayı yazar ve testine geri döner.
+
+KARAR DURUMU:
+- Kesinleşen: uygulama ve Fast Note adları, hızlı ayarlardan erişim,
+  doğrudan yeni not yazma, aynı pencerede eski notları açıp sürdürme,
+  3:5 dikey başlangıç oranı, %90 genişlik, üst ekran konumu, üst ve alt
+  tutamaçlar, pencere konumu ve boyutunun kalıcı olarak hatırlanması.
+- Öncelikli teknik gereksinim: diğer uygulamaların üzerinde gösterme
+  izni bulunmayan telefonlarda da kullanılabilen Fast Note alternatifi.
+- Önerilen: aşağıdaki geniş özellik kataloğu, temalar, mimari, sürüm
+  planı, performans hedefleri ve ek davranışlar. Bunların tümü henüz
+  geliştirilmiş veya tek tek onaylanmış özellikler değildir.
+
+======================================================================
+02. FAST NOTE: TEMEL ÜRÜN ÖZELLİĞİ
+======================================================================
+2.1. Açılış ve kullanım akışı
+- Android hızlı ayarlar paneline Fast Note adlı bir kutucuk eklenir.
+- Kullanıcı kutucuğa dokununca ana uygulamanın tam ekran not listesi
+  açılmadan küçük bir not düzenleme penceresi gösterilir.
+- Hızlı ayarlar paneli kapanır ve önceki uygulama arka planda görünür.
+- Varsayılan olarak yeni bir not yazmaya hazır olunmalıdır.
+- Başlık isteğe bağlıdır; başlık girmeden doğrudan metin yazılabilir.
+- Üst köşedeki notlar/geçmiş düğmesi aynı pencere içinde not seçiciyi açar.
+- Kullanıcı mevcut bir nota dokununca onu aynı düzenleyicide sürdürür.
+- Not seçicide arama, son düzenlenenler ve sabitlenen notlar önerilir.
+- Yeni not düğmesi ile tekrar boş düzenleyiciye geçilebilir.
+- Not değiştirmeden, kapatmadan veya ana uygulamaya geçmeden önce
+  değişiklikler güvenli biçimde kaydedilir.
+- Fast Note ile ana uygulama aynı veri tabanını ve not kimliklerini
+  kullanır. İki ayrı not kopyası veya zorunlu eşitleme işlemi olmaz.
+- Boş bir yeni not, hiçbir içerik eklenmediyse gereksiz kayıt oluşturmaz.
+
+2.2. Pencere geometrisi (kesinleşen tasarım)
+- Varsayılan en:boy oranı 3:5, dikey.
+- Genişlik: telefon ekranının kullanılabilir genişliğinin %90'ı.
+  Standart durumda sağ ve sol tarafta %5'er boşluk kalır.
+- Başlangıç yüksekliği = genişlik x 5/3.
+  Örnek: kullanılabilir genişlik 360 dp ise pencere 324 x 540 dp olur.
+- İlk açılışta pencere ekranın üst kısmında yer alır, ortada açılmaz.
+- Sistem durum çubuğuna, ekran kesiklerine ve gezinme alanına taşmaz.
+- Üst tutamaç yalnızca dikey hareket sağlar; pencerenin genişliği veya
+  yüksekliği taşıma sırasında değişmez.
+- Alt tutamaç yüksekliği artırır/azaltır; pencere genişliği değişmez.
+  Alt tutamaçla boyut değiştirildiğinde 3:5 oranı korunmak zorunda değildir.
+- Konum ve yükseklik kaydedilir. Pencere kapanıp yeniden açıldığında
+  kullanıcının en son kalıcı ayarları uygulanır.
+- Ayarlar uygulama kapanıp açıldıktan ve cihaz yeniden başlatıldıktan
+  sonra da korunmalıdır.
+- Varsayılan ayarlara dönme düğmesi önerilir.
+
+2.3. Ekran sınırları ve klavye (önerilen ayrıntılar)
+- Kullanılabilir alan hesaplanırken WindowInsets, ekran kesikleri,
+  sistem çubukları ve klavye dikkate alınır.
+- Varsayılan üst boşluk için örneğin 12 dp kullanılabilir; bu değer
+  gerçek cihaz testi sonrası kesinleşir.
+- Minimum yükseklik, başlık ve yazı alanının kullanılabilir kalmasına
+  yetecek şekilde belirlenir. Dar ekranlarda zorunlu sabit minimum yerine
+  uyarlanabilir düzen ve kaydırma tercih edilir.
+- Yükseklik ve üst konum ekran dışına taşmayacak biçimde sınırlandırılır.
+- 3:5 oranı ekrana sığmıyorsa ilk açılışta sığan yükseklik kullanılır.
+  Güvenli ekran sınırları varsayılan orandan önceliklidir.
+- Klavye açıldığında geçici olarak pencere küçülür veya yeniden konumlanır.
+- Klavye kapanınca kullanıcının kaydettiği boyut ve konum geri gelir.
+- Klavye, yön değişimi ve geçici sistem alanı değişiklikleri, kullanıcının
+  kalıcı olarak ayarladığı pencere geometrisini ezmemelidir.
+- Dikey/yatay yön için ayrı geometrilerin tutulması önerilir.
+- Tutamaçların görünen çizgisi ince olabilir fakat dokunma alanı yeterli
+  büyüklükte olmalıdır. Erişilebilirlik için alternatif ayar kontrolleri.
+
+2.4. Önerilen pencere düzeni
+  +-----------------------------------------+
+  |               ÜST TUTAMAÇ               |
+  | Fast Note          Notlar  Yeni  Kapat  |
+  |-----------------------------------------|
+  | Başlık (isteğe bağlı)                    |
+  |                                         |
+  | Notunu buraya yaz...                     |
+  |                                         |
+  |                                         |
+  |-----------------------------------------|
+  | B  I  U  Liste  +    Kaydedildi          |
+  |               ALT TUTAMAÇ               |
+  +-----------------------------------------+
+
+- Araç çubuğu kompakt olmalı; tüm gelişmiş araçlar zorla gösterilmemeli.
+- Temel biçimlendirme, onay kutusu, görsel, sesli not ve geri alma
+  araçları uygun sürümde eklenebilir.
+- Kayıt durumu: Kaydediliyor / Kaydedildi / Kaydedilemedi.
+- Kapatma işlemi kaydetme tamamlanmadan başarı olarak gösterilmemeli.
+- Arka plan karartması veya pencere saydamlığı ayarı isteğe bağlıdır.
+- Küçültme, yüzen simge ve arkadaki uygulamayla eşzamanlı etkileşim,
+  yalnızca destekleyen pencere yöntemlerinde sağlanabilir.
+- Ekran görüntüsü ekleme isteğe bağlı olmalı; ekran yakalama için Android
+  onayı gerektiğinde istenmeli, diğer uygulamaların içeriği gizlice
+  alınmamalıdır. Korumalı ekranlar yakalanamayabilir.
+- Uygulama bağlamı ekleme isteğe bağlıdır; aktif uygulama bilgisi her
+  cihazda izinsiz elde edilemez. V1'de manuel bağlam etiketi yeterlidir.
+
+2.5. Android pencere yöntemleri ve uyumluluk stratejisi
+Hedef: Fast Note'un çalışması için SYSTEM_ALERT_WINDOW iznini zorunlu
+kılmamak. Orbit: App Bubbles benzeri Android pencere yöntemleri adaydır.
+Orbit'in kullanıcının cihazında tam olarak hangi yöntemi kullandığı
+henüz doğrulanmadı; kaynak kodu incelenmedi.
+
+A) Dialog Activity / özel saydam Activity (önerilen temel çözüm)
+- Normal bir Activity, diyalog benzeri küçük veya saydam pencere
+  tasarımı ile açılır. Overlay özel iznine gerek duymaz.
+- Pencere içi yerleşim, tutamaçlar, geometri ve kayıt durumları uygulama
+  tarafından yönetilebilir. Tema, arka planın görünürlüğünü ve sistem
+  çubuklarını etkiler; gerçek cihazda kontrol edilmelidir.
+- Önceki uygulama arka planda görünse de bu, gerçek sistem overlay'i
+  değildir; önceki uygulama genellikle odak kaybeder ve etkileşim alamaz.
+- Kapatınca kullanıcı önceki uygulamaya döner.
+- 3:5, %90 ve özel tutamaçların en tutarlı biçimde uygulanabileceği
+  aday yöntemdir. Üretici davranışı ayrıca test edilmelidir.
+
+B) Freeform Window (cihaz destekliyorsa)
+- Android'in yerleşik çoklu pencere/serbest pencere mekanizması.
+- SYSTEM_ALERT_WINDOW zorunlu değildir.
+- ActivityOptions.setLaunchBounds(Rect) başlangıç geometrisi için
+  kullanılabilir; desteklenmeyen cihaz/ekranlarda yok sayılabilir.
+- FEATURE_FREEFORM_WINDOW_MANAGEMENT kontrolü bir ön sinyaldir.
+  Tek başına özelliğin açılacağını veya istenen konumu garanti etmez.
+- Normal üçüncü taraf uygulamalara pencereyi her cihazda zorla Freeform
+  moduna sokan evrensel bir genel API olduğu varsayılmamalıdır.
+- İşletim sistemi pencere kenarlarını, taşıma davranışını, en-boy
+  sınırlarını ve yeniden açılış geometrisini denetleyebilir.
+- Tam özel tutamaç sistemi ve diğer uygulamayla aynı anda etkileşim,
+  cihaza ve pencere yöneticisine bağlıdır.
+
+C) Notification Bubbles (isteğe bağlı deneysel yol)
+- Android'in bildirim baloncuğu sistemi; ayrı overlay izni gerektirmez.
+- Uygun bildirim, Android sürümü, kullanıcı ayarları ve konuşma/balon
+  uygunluğu gibi koşullar vardır. Genel bir not uygulaması her cihazda
+  baloncuk oluşturmaya uygun kabul edilmeyebilir.
+- Pencere boyutu ve konumu sistem tarafından sınırlandırılır; Fast Note'un
+  kesin geometrisini sağlayan temel yöntem olarak kullanılmamalıdır.
+
+D) Application Overlay (isteğe bağlı)
+- TYPE_APPLICATION_OVERLAY ve SYSTEM_ALERT_WINDOW özel izni ile gerçek
+  yüzen pencere. İzin bulunmadığında veya reddedildiğinde devre dışı kalır.
+- Pencere dışındaki uygulama ile etkileşim, Android'in odak, dokunma ve
+  güvenlik kurallarına bağlıdır. Her ekranda çalışma garantisi verilmez.
+- Bu yöntem uygulamanın ana işlevlerini veya Fast Note'u kilitlememelidir.
+
+Önerilen seçim sırası:
+1. V0'da Dialog Activity ve Freeform ayrı ayrı prototiplenir.
+2. Cihazda Freeform gerçekten açılıyorsa ve kullanıcı tercih ediyorsa
+   Freeform kullanılabilir. Geometrinin tutarlılığı şartsa Dialog seçilir.
+3. Freeform başarısızsa Dialog Activity'ye dönülür; kullanıcı hata veya
+   boş ekranla bırakılmaz.
+4. Overlay ve Bubbles ancak destek/izin doğrulanırsa isteğe bağlı eklenir.
+5. Gerekirse standart küçük görünümlü tam ekran not Activity'si son
+   uyumluluk yolu olarak kullanılır; kullanıcıya kısıt açıkça anlatılır.
+
+Hızlı ayarlar entegrasyonu:
+- TileService (API 24+) ile Fast Note kutucuğu oluşturulur.
+- Manifest'te BIND_QUICK_SETTINGS_TILE izinli servis ve ilgili action.
+- Android 13+ için uygun olduğunda requestAddTileService ile ekleme
+  isteği gösterilebilir; kullanıcı onayı olmadan kutucuk eklenmez.
+- Android 14+ için startActivityAndCollapse(PendingIntent), eski uygun
+  sürümlerde Intent aşırı yüklemesi kullanılır.
+- Kilitli ekranda özel notlar gösterilmeden önce cihaz doğrulaması.
+- Hızlı çift dokunma, art arda açma ve Activity yeniden yaratılması
+  tek pencere/tek aktif taslak mantığıyla yönetilmelidir.
+- Root, gizli API, sistem izinlerinin etrafından dolaşma veya zorunlu
+  geliştirici seçenekleri, temel kullanım şartı yapılmamalıdır.
+
+======================================================================
+03. ANA UYGULAMA ARAYÜZÜ VE NAVİGASYON
+======================================================================
+Önerilen ana sayfa:
+- Üst bölüm: Notlarım başlığı, arama kutusu, kategori/etiket filtreleri.
+- Sabitlenen notlar ve son notlar.
+- Kart, liste veya ızgara görünümü; kullanıcının tercihi saklanır.
+- Kartlarda başlık, kısa önizleme, tarih, etiket ve gerektiğinde medya
+  veya görev durumu. Kilitli notun içeriği önizlemede görünmez.
+- Yeni not düğmesi kolay erişilir konumda bulunur.
+- Alt navigasyon: Notlar | Klasörler | Takvim | Ayarlar.
+  Takvim henüz geliştirilmediyse sekmesi erken sürümde gösterilmez.
+- Uzun basma veya çoklu seçim: taşı, etiketle, sabitle, arşivle, sil.
+- Not düzenleyici: başlık, içerik, temel araç çubuğu, daha fazla araçlar,
+  otomatik kayıt bilgisi. Ekranın çoğu içerik için ayrılmalıdır.
+- Boş durumlar, arama sonucu yok, izin reddi, depolama dolu ve kayıt
+  başarısızlığı için anlaşılır mesajlar ve çözüm seçenekleri.
+- Görsel kimlik önerisi: mavi vurgulu, modern, kompakt, sade; güçlü renk
+  kontrastı, gereksiz gradyan ve ağır animasyonlardan kaçınma.
+
+Çalışma modları:
+1. Basit: hızlı metin, kontrol listeleri, klasörler ve hatırlatıcılar.
+2. Gelişmiş: zengin metin, tablolar, medya, şablonlar ve belgeler.
+3. Profesyonel: not bağlantıları, graf, tuval, veri tabanı ve projeler.
+Mod değişikliği notların içeriğini silmez veya dönüştürmez. Gizlenen
+araçlar gerektiğinde erişilebilir olmalı; gelişmiş içerik görüntülenir.
+4. Lite: yukarıdaki modlardan bağımsız performans seçeneği; ağır
+animasyonları, önizlemeleri ve arka plan yüklerini azaltır. Not kalitesi,
+veri bütünlüğü veya güvenli kayıt mekanizması azaltılmaz.
+
+======================================================================
+04. KAPSAMLI ÖZELLİK KATALOĞU
+======================================================================
+Aşağıdaki katalog önceki araştırma ve planın tamamını bir araya getirir.
+Hepsi geliştirme adayıdır; V1'e birden yüklenmesi gerekmez.
+
+4.1. TEMEL NOT IŞLEMLERI (15 özellik)
+001. Sınırsız not oluşturma (cihaz depolamasıyla sınırlı)
+002. Not düzenleme
+003. Not silme
+004. Not çoğaltma
+005. Not birleştirme
+006. Not bölme
+007. Otomatik kaydetme
+008. Geri alma
+009. İleri alma
+010. Not sabitleme
+011. Favorilere ekleme
+012. Arşivleme
+013. Çöp kutusu
+014. Silinen notları kurtarma
+015. Salt okunur mod
+
+4.2. METIN DÜZENLEYICISI (30 özellik)
+016. Kalın yazı
+017. İtalik yazı
+018. Altı çizili yazı
+019. Üstü çizili yazı
+020. Yazı tipi seçimi
+021. Yazı boyutu
+022. Yazı rengi
+023. Vurgu rengi
+024. Metin hizalama
+025. Satır aralığı
+026. Harf aralığı
+027. Paragraf girintisi
+028. Üst simge
+029. Alt simge
+030. Başlık seviyeleri
+031. Madde işaretleri
+032. Numaralı listeler
+033. Onay kutuları
+034. Alıntı blokları
+035. Yatay ayırıcılar
+036. Tablo oluşturma
+037. Kod blokları
+038. Sözdizimi renklendirme
+039. Markdown desteği
+040. Matematiksel formüller
+041. Bul ve değiştir
+042. Katlanabilir bölümler
+043. İçindekiler tablosu
+044. Kelime sayacı
+045. Karakter sayacı
+
+4.3. NOT ORGANIZASYONU (15 özellik)
+046. Klasörler
+047. Alt klasörler
+048. Defterler
+049. Defter kapakları
+050. Etiketler
+051. Alt etiketler
+052. Renk kategorileri
+053. Özel simgeler
+054. Akıllı klasörler
+055. Toplu seçim
+056. Toplu taşıma
+057. Toplu silme
+058. Sürükle bırak
+059. Özel sıralama
+060. Tarihe göre sıralama
+
+4.4. MEDYA VE DOSYALAR (15 özellik)
+061. Fotoğraf ekleme
+062. Video ekleme
+063. Ses dosyası ekleme
+064. Ses kaydetme
+065. PDF ekleme
+066. Dosya ekleme
+067. GIF desteği
+068. Kameradan fotoğraf çekme
+069. Belge tarama
+070. Görsel kırpma
+071. Görsel döndürme
+072. Görsel boyutlandırma
+073. Metin arasına görsel yerleştirme
+074. Dahili medya oynatıcı
+075. Ekleri sıkıştırma
+
+4.5. ÇIZIM VE EL YAZISI (15 özellik)
+076. Serbest çizim
+077. Kurşun kalem
+078. Tükenmez kalem
+079. Dolma kalem
+080. Fosforlu kalem
+081. Silgi
+082. Fırça kalınlığı
+083. Fırça saydamlığı
+084. Renk paleti
+085. Basınç hassasiyeti
+086. Avuç içi algılama
+087. Kement seçimi
+088. Cetvel
+089. Otomatik şekil düzeltme
+090. El yazısını metne dönüştürme
+
+4.6. SAYFA TASARIMI (15 özellik)
+091. Sonsuz tuval
+092. A4 sayfa
+093. Özel sayfa boyutu
+094. Çizgili kâğıt
+095. Kareli kâğıt
+096. Noktalı kâğıt
+097. Boş kâğıt
+098. Özel arka plan
+099. Sayfa numaraları
+100. Sayfa yönü
+101. Çok sütunlu düzen
+102. Hazır şablonlar
+103. Özel şablon kaydetme
+104. Yakınlaştırma
+105. Serbest nesne yerleştirme
+
+4.7. ARAMA SISTEMI (15 özellik)
+106. Tüm notlarda arama
+107. Not içinde arama
+108. Anlık arama sonuçları
+109. Eşleşen metni vurgulama
+110. Etikete göre arama
+111. Tarih filtresi
+112. Dosya türü filtresi
+113. Klasör filtresi
+114. Tam ifade arama
+115. Büyük-küçük harf seçeneği
+116. Görsellerde metin arama (OCR)
+117. PDF içinde arama
+118. El yazısında arama
+119. Arama geçmişi
+120. Kayıtlı aramalar
+
+4.8. GÖREV VE PLANLAMA (15 özellik)
+121. Yapılacaklar listesi
+122. Alt görevler
+123. Hatırlatıcılar
+124. Tekrarlanan hatırlatıcılar
+125. Son teslim tarihi
+126. Görev öncelikleri
+127. Takvim görünümü
+128. Günlük planlayıcı
+129. Haftalık planlayıcı
+130. Aylık planlayıcı
+131. Kanban panosu
+132. İlerleme göstergeleri
+133. Tamamlanan görev geçmişi
+134. Alışkanlık takibi
+135. Takvim entegrasyonu
+
+4.9. BAĞLANTILI BILGI SISTEMI (15 özellik)
+136. Notlar arası bağlantılar
+137. Geri bağlantılar
+138. Bağlantı önizlemesi
+139. Bilgi grafiği
+140. Zihin haritası
+141. Blok referansları
+142. Başlığa doğrudan bağlantı
+143. Harici web bağlantıları
+144. Kaynakça yönetimi
+145. Dipnotlar
+146. Özel içerik türleri
+147. Not özellikleri ve metadata
+148. İlişkili not önerileri
+149. Gömülü notlar
+150. Veritabanı görünümleri
+
+4.10. GÜVENLIK VE GIZLILIK (15 özellik)
+151. PIN kilidi
+152. Parola kilidi
+153. Parmak izi
+154. Biyometrik doğrulama
+155. Tekil not kilitleme
+156. Klasör kilitleme
+157. Yerel veri şifreleme
+158. Uçtan uca şifreli senkronizasyon
+159. Otomatik kilitlenme
+160. Uygulama önizlemesini gizleme
+161. Kurtarma anahtarı
+162. Minimum uygulama izinleri
+163. İsteğe bağlı telemetri
+164. Hesapsız kullanım
+165. Şifreli yedekleme
+
+4.11. DEPOLAMA VE KURTARMA (15 özellik)
+166. Tam çevrimdışı kullanım
+167. Yerel depolama
+168. İsteğe bağlı bulut depolama
+169. Otomatik senkronizasyon
+170. Manuel senkronizasyon
+171. Cihazlar arası aktarım
+172. Senkronizasyon çakışmalarını çözme
+173. Sürüm geçmişi
+174. Otomatik yedekleme
+175. Manuel yedekleme
+176. Yedekten geri yükleme
+177. Depolama kullanımını gösterme
+178. Bozuk kayıt kurtarma
+179. Yedek bütünlüğü kontrolü
+180. Veri kaybına karşı atomik kayıt
+
+4.12. İÇE VE DIŞA AKTARMA (15 özellik)
+181. TXT dışa aktarma
+182. PDF dışa aktarma
+183. DOCX dışa aktarma
+184. Markdown dışa aktarma
+185. HTML dışa aktarma
+186. PNG dışa aktarma
+187. JPEG dışa aktarma
+188. JSON dışa aktarma
+189. ZIP yedeği
+190. TXT içe aktarma
+191. Markdown içe aktarma
+192. HTML içe aktarma
+193. Diğer not uygulamalarından aktarım
+194. Yazdırma
+195. Toplu dışa aktarma
+
+4.13. ARAYÜZ VE KIŞISELLEŞTIRME (15 özellik)
+196. Açık tema
+197. Koyu tema
+198. AMOLED tema
+199. Sistem teması
+200. Özel vurgu rengi
+201. Özel uygulama simgesi
+202. Kart görünümü
+203. Liste görünümü
+204. Izgara görünümü
+205. Kompakt görünüm
+206. Ayarlanabilir araç çubuğu
+207. Tam ekran düzenleme
+208. Odaklanma modu
+209. Yatay ekran desteği
+210. Tablet ve büyük ekran desteği
+
+4.14. PAYLAŞIM VE ENTEGRASYON (15 özellik)
+211. Metin olarak paylaşma
+212. Dosya olarak paylaşma
+213. Bağlantıyla paylaşma
+214. Ortak not düzenleme
+215. Görüntüleme ve düzenleme izinleri
+216. Yorum ekleme
+217. Değişiklikleri izleme
+218. Web sayfası kaydetme
+219. Android paylaşım menüsü entegrasyonu
+220. Ana ekran not widgetı
+221. Hızlı not widgetı
+222. Arama widgetı
+223. Uygulama kısayolları
+224. Klavye kısayolları
+225. Eklenti sistemi
+
+4.15. AKILLI ÖZELLIKLER (15 özellik)
+226. Yazım denetimi
+227. Dil bilgisi denetimi
+228. Otomatik başlık önerisi
+229. Otomatik etiket önerisi
+230. Akıllı tarih algılama
+231. Sesten metne dönüştürme
+232. Metni sesli okuma
+233. Not özetleme
+234. Metin çevirisi
+235. Metin yeniden düzenleme
+236. Notlardan soru oluşturma
+237. Bilgi kartları oluşturma
+238. Notlar hakkında soru sorma
+239. Anlamsal arama
+240. İsteğe bağlı yerel yapay zekâ
+
+4.16. PERFORMANS VE ERIŞILEBILIRLIK (15 özellik)
+241. Lite modu
+242. Düşük RAM optimizasyonu
+243. Hızlı uygulama açılışı
+244. Akıcı kaydırma
+245. Büyük not optimizasyonu
+246. Tembel medya yükleme
+247. Pil optimizasyonu
+248. Çökme sonrası kurtarma
+249. Ekran okuyucu desteği
+250. Yüksek kontrast modu
+251. Ölçeklenebilir yazılar
+252. Çoklu dil desteği
+253. Sağdan sola yazı desteği
+254. Erişilebilir dokunma alanları
+255. Azaltılmış animasyon modu
+
+Toplam: 255 katalog maddesi, 16 kategori. Fast Note teknik
+şartları ayrıca Bölüm 02'de tanımlanmıştır. Önceki sohbetin 240 başlığı
+yerine maddeler tek tek sayılarak gerçek toplam verilmiştir.
+
+======================================================================
+05. TEKNİK MİMARİ (ÖNERİ)
+======================================================================
+Teknoloji seçimleri kesin karar değildir. İlk cihaz prototipinden sonra
+nihai çerçeve ve minimum Android sürümü seçilmelidir.
+
+- Android yerel geliştirme: Kotlin, Android Studio ve Gradle.
+- Arayüz: Jetpack Compose veya yerel Android Views; düşük donanımda
+  zengin metin editörü performansı ölçülerek seçim yapılır.
+- Önerilen başlangıç alt sınırı Android 7.0 (API 24), TileService ile
+  uyumlu. Kullanılan kütüphaneler nedeniyle daha yüksek minimum gerekirse
+  açıkça belirtilir. Hedef SDK yayın tarihinde geçerli kurallara göre.
+- Mimari: arayüz, uygulama iş mantığı ve veri katmanlarını ayır.
+- Room + SQLite: notlar, klasörler, etiketler, görevler ve ilişkiler.
+- Tam metin arama: Room'un desteklediği FTS3/FTS4 veya uyumlu SQLite
+  sürücüsü üzerinde doğrulanan FTS5. FTS5 desteğini varsayma.
+- DataStore: tema, çalışma modu, Fast Note konumu ve yüksekliği.
+- Kotlin coroutines ve Flow: asenkron veri işlemleri ve ekranlar arası
+  güncel not durumu. Disk ve ağır medya işlemleri ana iş parçacığında
+  çalıştırılmamalıdır.
+- WorkManager: uygun koşullarda ertelenebilir yedekleme ve eşitleme;
+  kesin saatli hatırlatıcı için işletim sisteminin ilgili alarm kuralları.
+- Storage Access Framework: kullanıcı tarafından seçilen belgelerin ve
+  yedeklerin içe/dışa aktarılması. Gereksiz tüm dosyalara erişim izni yok.
+- Android Keystore ve güvenilir kriptografi kütüphaneleri: anahtar
+  yönetimi. Room tek başına şifreli veri tabanı sağlamaz.
+- Hata kayıtlarında not içeriği, parolalar ve anahtarlar bulunmamalıdır.
+
+Önerilen modül ayrımı (başlangıçta daha basit tutulabilir):
+  app              : uygulama, navigasyon ve bağımlılık kurulumu
+  core-data        : Room, modeller, sorgular, migration, repository
+  core-ui          : ortak tema, bileşenler ve erişilebilirlik
+  core-editor      : metin/blok modeli, düzenleme ve seri hale getirme
+  feature-notes    : not listesi, filtreler ve not düzenleyici
+  feature-fastnote : TileService, pencere yöntemleri, tutamaçlar
+  feature-folders  : klasör, etiket ve defter yönetimi
+  feature-search   : tam metin arama ve filtreler
+  feature-settings : kişiselleştirme, gizlilik, Lite modu
+  feature-backup   : içe/dışa aktarma, yedekleme ve kurtarma
+  feature-media    : medya ve belge işlemleri (sonraki sürüm)
+  feature-tasks    : görevler, takvim ve hatırlatıcılar (sonraki sürüm)
+  feature-knowledge: bağlantılar, graf, tuval (sonraki sürüm)
+  feature-sync     : isteğe bağlı eşitleme (sonraki sürüm)
+  feature-smart    : OCR ve akıllı araçlar (sonraki sürüm)
+
+Veri modeli taslağı:
+- Note: id (UUID), title, content, contentFormat, plainTextIndex,
+  createdAt, updatedAt, folderId, color, pinned, favorite, archived,
+  deletedAt, lockState, revision.
+- Folder: id, parentId, name, color, icon, sortOrder.
+- Tag: id, name, parentId, color. NoteTag ile çoktan çoğa ilişki.
+- Attachment: id, noteId, mimeType, storageKey, size, checksum.
+- NoteRevision: id, noteId, revision, snapshot, createdAt.
+- Task: id, noteId, parentId, text, completed, priority, dueAt.
+- Reminder: id, taskId veya noteId, scheduledAt, repeatRule.
+- NoteLink: sourceNoteId, targetNoteId, optionalBlockId.
+- WindowSettings: mode, orientation, normalizedTop, heightDp,
+  hasCustomGeometry. Geçici IME ölçüleri bu tabloya yazılmaz.
+- UserSettings: theme, accentColor, displayMode, liteMode, locale,
+  backupPreferences, privacyPreferences.
+
+Not biçimi:
+- V1'de düz metin ve kararlı, sürümlenebilir zengin metin biçimi
+  yeterli olabilir. Zengin metin yapısının ileride bloklara, tablolara,
+  ek dosyalara ve bağlantılara genişletilebilmesi düşünülmelidir.
+- Düz metin arama indeksi asıl içeriğin türevidir; tek başına notun
+  kaynak biçimi değildir. HTML/Markdown aktarımı test edilir.
+- Ek dosyalar veri tabanına büyük BLOB olarak yığılmak yerine uygulama
+  depolamasında yönetilebilir; not silme, yedek ve kurtarma tutarlı olmalı.
+- Bağlantılar başlık değil kararlı UUID kullanmalı; notun adı değişince
+  bağlantı kopmamalıdır.
+
+Kayıt güvenilirliği:
+- Her düzenleyici ortak repository üzerinden kayıt yapar.
+- Kısa gecikmeli otomatik kayıt önerilir (ör. 300-500 ms). Bu yalnızca
+  performans ayarıdır; kaydedilmemiş taslağı koruma ayrıca ele alınır.
+- Not değişimi, pencere kapanması ve açıkça kaydetme eylemlerinde
+  bekleyen kayıt kuyruğu güvenli biçimde tamamlanır.
+- OnPause/onStop yardımcıdır ancak uygulama öldürülürken mutlaka
+  çağrılacağını varsayma. Kaybolabilecek taslaklar için sık ve dayanıklı
+  kayıt, sürüm numarası ve gerektiğinde kurtarma günlüğü kullan.
+- Kayıt işlemleri transaction ile atomik olmalı. Dosya + veri tabanı
+  tutarlılığı için aşamalı yazma ve hata kurtarma planlanmalı.
+- Fast Note ve ana düzenleyici aynı nota eşzamanlı erişirse eski bir
+  kopyanın yeni içeriği sessizce ezmesi engellenir. Revision kontrolü
+  veya uygun bir ortak düzenleme oturumu kullanılır.
+- Depolama dolduğunda kaydedilmemiş içerik korunur, durum gösterilir ve
+  metni kopyalama/dışa aktarma gibi kurtarma yolları sunulur.
+- Silme önce çöp kutusuna taşır. Kalıcı silmede açık onay gerekir.
+
+======================================================================
+06. GİZLİLİK, GÜVENLİK VE İZİNLER
+======================================================================
+- Çekirdek not alma, Fast Note, arama ve yerel kayıt hesap veya internet
+  zorunluluğu olmadan çalışır. Bulut ve çevrimiçi AI ayrı tercihlerdir.
+- Yerel notlar reklam veya analiz amacıyla üçüncü taraflara iletilmez.
+- Kamera, mikrofon, bildirim, ekran yakalama, bulut ve overlay izinleri
+  yalnızca ilgili özellik kullanılacağı zaman, gerekliyse istenir.
+- İzin reddedilirse diğer not işlevleri çalışmayı sürdürür.
+- Kilitli notlar liste, arama, widget, Fast Note, bildirim ve son
+  uygulamalar önizlemesinde yetkisiz kişilere sızmamalıdır.
+- PIN doğrulaması ile veri şifreleme aynı şey değildir; şifreli not
+  içeriği, ekler, indeksler, önizlemeler ve yedekler birlikte tasarlanır.
+- Biyometri için sistem BiometricPrompt kullanılır. Anahtar saklama,
+  parola türetme, kurtarma ve kilitlenme senaryoları test edilir.
+- Yedekler isteğe bağlı olarak doğrulanabilir şifreleme ile korunur.
+  Kullanıcı kurtarma bilgilerini kaybederse şifreli veriye erişim
+  kaybedilebilir; bunun hakkında önceden açık bilgi verilir.
+- Bulut eşitleme eklenirse erişim yetkileri, oturum yönetimi, çakışma
+  çözümü ve sunucu güvenliği tasarlanır; uçtan uca şifreleme vaatleri
+  uygulanıp doğrulanmadan kullanılmaz.
+- Çevrimiçi AI'ya hangi içeriklerin gönderileceği açıkça belirtilir;
+  kullanıcının onayı olmadan notlar gönderilmez. AI isteğe bağlıdır.
+- Özel Android API'leri ve izin kısıtlarını aşan çözümler kullanılmaz.
+
+======================================================================
+07. KALİTE VE PERFORMANS HEDEFLERİ
+======================================================================
+Bunlar ölçüm sonucu veya garanti değil, geliştirme hedefleridir.
+- Temel Android sürümü: yaklaşık 15-35 MB dağıtım boyutu hedefi;
+  APK/AAB, kurulu boyut ve indirilebilir AI modelleri ayrı ölçülür.
+- Soğuk açılış: yaklaşık 1 saniye hedefi; cihaz ve depolama hızına göre.
+- Fast Note: mümkün olduğunca tek dokunuşla yazılabilir duruma geçiş.
+- Arayüz: destekleyen cihazlarda 60 FPS hedefi.
+- 2 GB RAM'li düşük donanımlı telefonlarda temel kullanım hedefi.
+- Temel not alma ve düzenleme çevrimdışı.
+- Not sayısı için yapay kota yok; depolama ve cihaz kapasitesi sınırdır.
+- Dokunma hedefleri: mümkün olduğunca en az 48 dp.
+- Türkçe öncelikli, sonrasında İngilizce ve başka diller.
+- Gereksiz sürekli servis, ağır animasyon, sürekli ağ erişimi yok.
+- Medya önizlemeleri ve uzun listeler ihtiyaç halinde yüklenir.
+- Büyük metinler, binlerce not ve çoklu ekler ölçülür; liste ve arama
+  sorguları sayfalama, indeks ve uygun önbellek ile optimize edilir.
+- TalkBack, yazı ölçekleme, kontrast, klavye navigasyonu test edilir.
+- Kullanıcının notları kullanıcıya aittir; taşınabilir dışa aktarım
+  ve okunabilir yedek sağlanır. Önerilen çekirdek deneyim reklamsızdır.
+
+======================================================================
+08. GELİŞTİRME AŞAMALARI VE ÖNCELİKLER
+======================================================================
+V0.1 - FAST NOTE TEKNİK PROTOTİPİ
+- Boş Android projesi, TileService, yeni not penceresi.
+- Dialog Activity ve Freeform deneyleri; izin gerektirmeyen açılış.
+- %90 genişlik, varsayılan 3:5 oran, üst konum, iki tutamaç.
+- Klavye uyarlaması, geometriyi saklama, kapatıp yeniden açma.
+- Cihaz üzerinde test: önceki uygulamanın görünmesi, geri dönüş,
+  tekrar açılış ve overlay izni bulunmayan cihazda davranış.
+- Başarı şartı: en az Dialog yolu güvenilir çalışır; Freeform ayrıca
+  doğrulanmadan ürün özelliği olarak vaat edilmez.
+
+V1.0 - TEMEL NOT DEFTERİ (İLK KULLANILABİLİR SÜRÜM)
+- Fast Note dahil: yeni not ve aynı pencerede mevcut not seçimi.
+- Ana not listesi, temel düzenleyici, not oluşturma/silme/çoğaltma.
+- Otomatik kayıt, taslak kurtarma, geri/ileri alma, çöp kutusu.
+- Klasörler, etiketler, renkler, sabitleme, arşiv, arama.
+- Açık/koyu tema, kart/liste görünümü, basit Lite modu.
+- Yerel veri tabanı, TXT dışa/içe aktarma ve temel tam yedek.
+- Hesapsız, çevrimdışı çalışma; temel güvenlik ve erişilebilirlik.
+- Sürüm çıkmadan önce veri kaybı, pencere ve izin testleri tamamlanır.
+
+V2.0 - ZENGİN EDİTÖR VE MULTİMEDYA
+- Zengin biçimlendirme, Markdown, tablolar, kod ve matematik araçları.
+- Görseller, dosyalar, ses kaydı, uygun medya önizlemeleri.
+- Çizim, el yazısı, sayfa düzeni, şablonlar.
+- PDF ve diğer dışa aktarma biçimleri, belge tarama.
+- Erişilebilir düzenleyici ve ek yönetimi, bellek optimizasyonu.
+
+V3.0 - ÜRETKENLİK
+- Görevler, alt görevler, öncelikler, hatırlatıcılar ve takvim.
+- Günlük/haftalık/aylık plan, Kanban, alışkanlık takibi.
+- Widget'lar, paylaşım menüsü, kısayollar ve akıllı filtreler.
+- Daha gelişmiş yedek, not kilitleme ve sürüm geçmişi.
+
+V4.0 - PROFESYONEL BİLGİ SİSTEMİ
+- Bağlantılı notlar, geri bağlantılar, blok referansları.
+- Bilgi grafiği, zihin haritası, sonsuz tuval ve veri tabanı görünümleri.
+- İsteğe bağlı cihazlar arası eşitleme ve çakışma yönetimi.
+- Ortak düzenleme ve paylaşım izinleri ancak güvenlik altyapısı hazırsa.
+
+V5.0 - ULTIMATE
+- OCR, el yazısı tanıma, anlamsal arama, isteğe bağlı AI araçları.
+- Geniş içe/dışa aktarma desteği ve uygun eklenti altyapısı.
+- Gelişmiş güvenlik, erişilebilirlik, çoklu dil, kapsamlı optimizasyon.
+- Özellik kataloğunda kalan maddeler doğrulanarak tamamlanır veya
+  gerçek cihaz/kütüphane kısıtları nedeniyle yeniden önceliklendirilir.
+
+Sürüm adları ve sıralaması öneridir; yüzde tamamlanma veya bitiş tarihi
+anlamına gelmez. Şifreleme, yedekleme ve veri bütünlüğü gibi temel
+kalite gereksinimleri son sürüme bırakılmaz.
+
+======================================================================
+09. TEST VE KABUL KRİTERLERİ
+======================================================================
+Fast Note kritik testleri:
+FN-01 Hızlı ayar kutucuğu ana listeyi açmadan yeni düzenleyiciyi açar.
+FN-02 Overlay izni olmayan cihazda Dialog yolu çalışır.
+FN-03 İlk dikey açılışta genişlik yaklaşık %90, yükseklik uygun alan
+      elveriyorsa genişliğin 5/3'ü; üstte konumlanır.
+FN-04 Üst tutamaç yalnızca konumu, alt tutamaç yalnızca yüksekliği
+      değiştirir; pencere sistem alanları dışında kalır.
+FN-05 Kapat/aç ve yeniden başlatma sonrası geometri geri yüklenir.
+FN-06 Klavye aç/kapat geçici geometriyi değiştirir, kayıtlı ayarı bozmaz.
+FN-07 Eski not aynı pencere içinden seçilir ve düzenlenebilir.
+FN-08 Fast Note'da yazılanlar ana uygulamada aynı kayıt olarak görünür.
+FN-09 Hızlı çift dokunma gereksiz ikinci pencere veya not oluşturmaz.
+FN-10 Pencere kapanırken kayıt başarısızsa içerik kaybı gizlenmez.
+FN-11 Yön değişimi, ekran kesikleri, gezinme biçimleri ve küçük ekranlar
+      pencereyi erişilemez hale getirmez.
+FN-12 Kilitli cihazda ve kilitli notlarda yetkisiz içerik gösterilmez.
+FN-13 Freeform yoksa veya açılmıyorsa güvenli uyumluluk yolu çalışır.
+FN-14 Notu kapatınca önceki uygulamaya geri dönülür; Dialog yönteminde
+      arka uygulamayla eşzamanlı etkileşim vaat edilmez.
+FN-15 Süreç öldürme, uygulama değiştirme ve klavye çökmesi ile taslak
+      kurtarma davranışı sınanır; bilinen kayıp aralığı ölçülür.
+
+Genel kalite testleri:
+- Birim testleri: pencere geometrisi, sıralama, filtreleme, izin ve
+  revision mantığı, dışa aktarma ve geri yükleme.
+- Entegrasyon testleri: Room migration, arama indeksi, dosyalar,
+  yedek bütünlüğü, Fast Note ve ana editör veri tutarlılığı.
+- UI testleri: not oluşturma, not değiştirme, klavye, tutamaçlar,
+  geri alma, silme ve kurtarma, tema ve çalışma modu.
+- Cihazlar: overlay seçeneği olmayan mevcut telefon, düşük RAM cihaz,
+  farklı ekran boyutları ve Android sürümleri; Freeform varsa ayrıca.
+- Performans: açılış süresi, kare süresi, bellek, pil ve paket boyutu.
+- Dayanıklılık: depolama dolu, süreç sonlandırma, izin iptali, bozuk
+  yedek, eşitleme çakışması ve bağlantı kesintisi.
+- Türkçe karakterler, emoji, sağdan sola yazı, büyük yazı ölçeği,
+  uzun metin, büyük ekler, 1.000+ notla arama ve liste performansı.
+- Yayın öncesi kritik veri kaybı ve gizlilik hataları giderilmiş olmalı.
+
+======================================================================
+10. REFERANSLAR VE ARAŞTIRMA SINIRI
+======================================================================
+Önceki araştırmada örnek alınan ürünler:
+Google Keep (hızlı not), OneNote (serbest alan), Notion (bloklar),
+Obsidian (bağlantılar), Evernote (arama), Goodnotes (el yazısı),
+Samsung Notes (kalem), Apple Notes (sadelik), Joplin (yerel veri),
+Standard Notes ve Notesnook (gizlilik), ColorNote (renk), Simplenote
+(minimalizm), Bear (biçimlendirme), UpNote (katlanabilir bölümler),
+Craft (belge tasarımı), Logseq (hiyerarşi), MyScript Notes (el yazısı
+çevirme), Notability (ses), Milanote (görsel panolar), RemNote (eğitim),
+Capacities (içerik türleri), Bundled Notes (Kanban), Scrintal (zihin
+haritası), Anytype (yerel veri), iA Writer (odak), Day One (günlük),
+Supernotes (kartlar), Fossify Notes (hesapsız kullanım), Quillpad
+(açık kaynaklı not yönetimi).
+
+Önceki karşılaştırma ve tasarım araştırmasında anılan kaynaklar:
+https://noteapps.info/
+https://stealwhatworks.com/blogs/news/note-taking-app-features
+https://github.com/tehtbl/awesome-note-taking
+https://zapier.com/blog/best-note-taking-apps/
+https://www.techradar.com/best/best-note-taking-app
+https://www.privacyguides.org/en/notebooks/
+https://tiptap.dev/docs/editor/extensions/overview
+https://commonmark.org/
+https://www.w3.org/TR/wcag/
+https://mas.owasp.org/MASVS/
+
+Android teknik başvuru kaynakları:
+Bu dosya hazırlanırken aşağıdaki iki resmi API başvurusu tekrar kontrol
+edildi: setLaunchBounds ve TileService.startActivityAndCollapse.
+https://developer.android.com/reference/android/app/ActivityOptions
+https://developer.android.com/reference/android/service/quicksettings/TileService
+Diğer uygulama ve test aşamalarında başvurulabilecek belgeler:
+https://developer.android.com/develop/ui/views/notifications/bubbles
+https://developer.android.com/develop/ui/views/layout/support-multi-window-mode
+https://developer.android.com/training/data-storage/room
+https://developer.android.com/topic/libraries/architecture/datastore
+https://developer.android.com/develop/adaptive-apps/quality-guidelines/core-app-quality
+
+Araştırma sınırlaması: Önceki araştırmada 100'den fazla uygulama içeren
+kataloglar bulunmuş, ancak 100 ayrı bağımsız web sitesini tek tek
+inceleme şartı tamamlanmamıştır. Bu dosya yeni bir 100 site araştırması
+değil, önceki görüşmelerin birleştirilmiş ürün planıdır. Rakiplerin tüm
+özellikleri cihaz üzerinde sınanmadı. Orbit'in gerçek pencere yöntemi,
+Freeform desteği ve hedef cihaz performansı henüz doğrulanmamıştır.
+
+======================================================================
+11. HENÜZ KESİNLEŞMEYEN KARARLAR
+======================================================================
+- Logo, simge, tipografi, renk paleti ve nihai arayüz detayları.
+- Minimum Android sürümü, nihai editör kütüphanesi ve paket mimarisi.
+- Dialog/Freeform yöntemlerinden cihazda hangisinin varsayılan olacağı.
+- Varsayılan üst boşluk ve minimum pencere yüksekliği için kesin değer.
+- Fast Note'un uzun basma davranışı, saydamlık ve küçültme seçenekleri.
+- Bulut hizmeti, eşitleme protokolü, lisans ve dağıtım yöntemi.
+- AI araçlarının yerel veya çevrimiçi uygulanması, maliyet ve donanım.
+- Şifreli veri tabanı çözümü, anahtar kurtarma ve paylaşım mimarisi.
+- V2-V5 özelliklerinin ayrıntılı kabul şartları ve nihai sürüm sırası.
+
+ÖNERİLEN İLK İŞ: Tüm 255 özelliği geliştirmeye başlamadan önce, küçük
+bir Fast Note prototipiyle mevcut Android telefonda izinsiz Dialog ve
+cihazın izin verdiği Freeform davranışını test etmek. Bu prototip not
+alma, pencere geometrisi, kaydetme ve önceki uygulamaya geri dönüşü
+kanıtladıktan sonra ana not uygulamasına genişletilir.
+
+PLAN SONU

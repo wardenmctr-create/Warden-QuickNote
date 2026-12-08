@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Warden Quick_Notes</string>
+    <string name="fast_note">Fast Note</string>
+    <string name="widget_label">Warden hızlı not</string>
+    <string name="shortcut_new_note">Yeni not</string>
+    <string name="shortcut_fast_note">Fast Note</string>
+    <string name="shortcut_search">Notlarda ara</string>
+    <string name="shortcut_tasks">Planlama</string>
+    <string name="widget_hint">Fast Note: notunu yaz…</string>
+    <string name="widget_open">Notları aç</string>
+    <string name="widget_menu_symbol" translatable="false">☰</string>
+</resources>

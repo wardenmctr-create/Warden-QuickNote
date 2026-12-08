@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="fast_note" android:enabled="true" android:icon="@drawable/ic_tile_fastnote"
+        android:shortcutShortLabel="@string/shortcut_fast_note">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.warden.quicknotes"
+            android:targetClass="com.warden.quicknotes.fastnote.FastNoteActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="new_note" android:enabled="true" android:icon="@drawable/ic_shortcut_add"
+        android:shortcutShortLabel="@string/shortcut_new_note">
+        <intent android:action="com.warden.quicknotes.NEW_NOTE" android:targetPackage="com.warden.quicknotes"
+            android:targetClass="com.warden.quicknotes.ui.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="search" android:enabled="true" android:icon="@drawable/ic_shortcut_search"
+        android:shortcutShortLabel="@string/shortcut_search">
+        <intent android:action="com.warden.quicknotes.SEARCH" android:targetPackage="com.warden.quicknotes"
+            android:targetClass="com.warden.quicknotes.ui.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="tasks" android:enabled="true" android:icon="@drawable/ic_shortcut_tasks"
+        android:shortcutShortLabel="@string/shortcut_tasks">
+        <intent android:action="com.warden.quicknotes.OPEN_TASKS" android:targetPackage="com.warden.quicknotes"
+            android:targetClass="com.warden.quicknotes.ui.MainActivity" />
+    </shortcut>
+</shortcuts>

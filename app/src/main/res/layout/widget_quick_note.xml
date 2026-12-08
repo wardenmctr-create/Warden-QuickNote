@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg" android:gravity="center_vertical"
+    android:orientation="horizontal" android:padding="8dp">
+    <TextView android:id="@+id/widget_fast_note"
+        android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+        android:gravity="center_vertical" android:paddingStart="12dp" android:paddingEnd="12dp"
+        android:text="@string/widget_hint" android:textColor="#FFFFFFFF" android:textSize="15sp" />
+    <TextView android:id="@+id/widget_open_app"
+        android:layout_width="48dp" android:layout_height="48dp" android:gravity="center"
+        android:contentDescription="@string/widget_open" android:text="@string/widget_menu_symbol" android:textColor="#FFFFFFFF" android:textSize="20sp" />
+</LinearLayout>
