@@ -6,3 +6,9 @@ build/
 .DS_Store
 /captures
 .kotlin/
+
+# İmza anahtarı ve şifreleri asla depoya girmez
+keystore.properties
+signing/
+*.jks
+*.keystore

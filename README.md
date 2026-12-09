@@ -57,6 +57,23 @@ Bu durumda jar'ları önceden bir klasöre indirip yolunu verin:
 ./gradlew :app:testDebugUnitTest -ProbolectricDepsDir=/klasor/yolu
 ```
 
+### İmzalı release APK
+
+Release imzası için proje köküne `keystore.properties` koyun (bu dosya ve anahtar git'e girmez):
+
+```properties
+storeFile=signing/warden-release.jks
+storePassword=...
+keyAlias=warden
+keyPassword=...
+```
+
+```bash
+./gradlew :app:assembleRelease      # APK: app/build/outputs/apk/release/app-release.apk
+```
+
+Dosya yoksa release derlemesi imzasız üretilir. Anahtarı kaybetmeyin: kurulu uygulamayı güncellemek için aynı anahtar gerekir.
+
 - Teknoloji: Kotlin, Jetpack Compose (Material 3), Room (FTS4), DataStore, WorkManager, AndroidX Biometric.
 - minSdk 24, targetSdk 35.
 
